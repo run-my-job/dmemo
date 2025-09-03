@@ -1,12 +1,8 @@
 name: Ruby
-on:
-  push:
-    branches:
-      - master
-  pull_request:
+on: push
 jobs:
   spec:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     name: Run test
     services:
       postgres:
@@ -26,22 +22,22 @@ jobs:
       PG_HOST: localhost
       RAILS_ENV: test
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
-    - uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: .ruby-version
-        bundler-cache: true
-    - name: Setup DB
-      run: bin/rails db:create ridgepole:apply
-    - name: Setup npm packages
-      run: npm install
-    - name: Compile assets
-      run: npm run webpack
-    - name: Run Zeitwerk check
-      run: bin/rake zeitwerk:check
-    - name: Run rspec
-      run: bin/rspec
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+      - name: Setup DB
+        run: bin/rails db:create ridgepole:apply
+      - name: Setup npm packages
+        run: npm install
+      - name: Compile assets
+        run: npm run webpack
+      - name: Run Zeitwerk check
+        run: bin/rake zeitwerk:check
+      - name: Run rspec
+        run: bin/rspec
